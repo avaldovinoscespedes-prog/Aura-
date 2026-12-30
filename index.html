@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0712">
+<title>AURA — Descubrí tu mundo</title>
+<style>
+:root {
+  --bg:#0b0712;--panel:#171020;--purple:#a855f7;
+  --pink:#ed72e9;--white:#fff;--muted:#b8aec6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:67px;padding:0 20px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid #ffffff12;
+background:#0b0712;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:950;letter-spacing:3px;
+background:linear-gradient(100deg,#fff,#c084fc);
+-webkit-background-clip:text;color:transparent}
+.logo b{color:#c084fc}
+.location{font-size:11px;color:var(--muted);margin-top:4px}
+.avatar{width:39px;height:39px;border-radius:50%;border:1px solid #a855f7;
+background:#21152f;color:#d8b4fe;font-size:18px}
+main{max-width:480px;margin:auto;padding:18px 16px 105px}
+.tabs{display:flex;background:#171020;padding:5px;border-radius:14px;
+gap:4px;margin-bottom:20px}
+.tab{flex:1;border:0;background:transparent;color:#a99eb7;
+border-radius:10px;padding:11px 4px;font-size:12px;font-weight:750}
+.tab.active{background:linear-gradient(120deg,#7029b4,#a83ac7);color:white;
+box-shadow:0 3px 15px #a855f738}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+h1{font-size:23px;margin:0;letter-spacing:-.6px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:6px}
+.online{font-size:10px;color:#c7a3ef;border:1px solid #55336e;
+padding:7px 10px;border-radius:30px}
+.deck{position:relative;height:clamp(350px,57vh,520px);min-height:350px;
+margin-bottom:18px}
+.profile-card{position:absolute;inset:0;border-radius:23px;overflow:hidden;
+background:linear-gradient(145deg,#332342,#171020);
+border:1px solid #ffffff1b;box-shadow:0 18px 50px #0008;
+transition:transform .22s,opacity .22s}
+.profile-card img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-card:after{content:"";position:absolute;inset:0;
+background:linear-gradient(0deg,#09050ff5 0%,#09050f9c 27%,transparent 65%)}
+.photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;
+font-size:85px;background:radial-gradient(ellipse at 50% 35%,#7942a4,#21132d 65%,#110b19)}
+.card-content{position:absolute;z-index:2;bottom:18px;left:18px;right:18px}
+.tag{display:inline-block;background:#a855f733;border:1px solid #d8b4fe70;
+color:#f1d9ff;border-radius:7px;padding:6px 9px;font-size:10px;
+letter-spacing:.6px;margin-bottom:10px}
+.person-title{font-size:27px;font-weight:850;margin-bottom:7px}
+.person-title span{font-size:19px;font-weight:500;color:#e1d6ec}
+.bio{font-size:12px;line-height:1.5;color:#e4d9eb;margin-bottom:13px}
+.interests{display:flex;gap:7px;flex-wrap:wrap}
+.interest{font-size:10px;border:1px solid #ffffff42;background:#ffffff13;
+border-radius:30px;padding:7px 10px}
+.card-count{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.card-count i{height:3px;border-radius:8px;background:#ffffff72;flex:1}
+.card-count i:first-child{background:white}
+.actions{display:flex;align-items:center;justify-content:center;gap:15px;margin:17px 0 27px}
+.action{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff17;
+background:#191122;color:white;font-size:26px;display:grid;place-items:center;
+box-shadow:0 7px 24px #0005;transition:transform .15s}
+.action:active{transform:scale(.9)}
+.action.no{color:#ff7d9d}
+.action.yes{width:70px;height:70px;color:white;
+background:linear-gradient(145deg,#bd5cf8,#7c32d2);
+box-shadow:0 0 27px #a855f75c;font-size:30px}
+.action.star{color:#bca0ff;font-size:22px}
+.section-title{display:flex;align-items:center;justify-content:space-between;
+margin:27px 0 14px}
+.section-title h2{font-size:18px;margin:0}
+.section-title span{font-size:11px;color:#c084fc}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:2px 0 10px;
+scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{min-width:66px;text-align:center;border:0;background:none;color:white;padding:0}
+.story-ring{width:61px;height:61px;border-radius:50%;padding:3px;
+background:linear-gradient(135deg,#e879f9,#7c3aed,#f0abfc);margin:0 auto 7px}
+.story-inner{height:100%;border:2px solid var(--bg);border-radius:50%;
+display:grid;place-items:center;background:#261532;font-size:24px}
+.story small{font-size:10px;color:#c9bfd5}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.place{border:1px solid #ffffff12;border-radius:16px;overflow:hidden;
+background:#171020;min-width:0}
+.place-art{height:115px;display:grid;place-items:center;font-size:38px;
+background:radial-gradient(ellipse at 50% 100%,#873ac2,transparent 75%),#24152f}
+.place-body{padding:12px}
+.place-body h3{font-size:13px;margin:0 0 6px}
+.place-body p{font-size:10px;color:var(--muted);margin:0 0 11px}
+.place-body button{width:100%;padding:9px 5px;background:#281638;
+border:1px solid #63358b;color:#e8c8ff;border-radius:9px;font-size:10px}
+.event{display:flex;align-items:center;gap:13px;padding:13px;
+border:1px solid #ffffff12;border-radius:15px;background:#171020;margin-bottom:10px}
+.event-art{width:61px;height:65px;border-radius:12px;flex-shrink:0;
+display:grid;place-items:center;background:linear-gradient(145deg,#69319a,#25162f);
+font-size:27px}
+.event h3{font-size:13px;margin:0 0 5px}
+.event p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.event-label{color:#d8a2ff!important;font-size:9px!important;margin-bottom:5px!important}
+.notice{border:1px solid #58346f;border-radius:13px;background:#1c1128;
+padding:14px;color:#cfc1db;font-size:12px;line-height:1.6;margin-top:18px}
+.view{display:none}
+.view.active{display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;
+display:flex;justify-content:space-around;padding:10px 5px max(12px,env(safe-area-inset-bottom));
+background:#100b18f5;border-top:1px solid #ffffff12;backdrop-filter:blur(20px)}
+.bottom button{flex:1;display:grid;justify-items:center;gap:5px;
+background:none;border:0;color:#897c99;font-size:10px}
+.bottom button strong{font-size:21px;font-weight:500}
+.bottom button.active{color:#d8a2ff}
+.bottom button.active strong{text-shadow:0 0 15px #c084fc}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);
+background:#281638;border:1px solid #8b4db3;color:#fff;padding:12px 18px;
+border-radius:12px;font-size:12px;z-index:50;box-shadow:0 8px 30px #0008;
+width:max-content;max-width:90%;text-align:center}
+@media(min-width:700px){body{background:radial-gradient(ellipse at 50% 0%,#241333,#0b0712 60%)}
+header{padding-left:max(25px,calc((100% - 1000px)/2));padding-right:max(25px,calc((100% - 1000px)/2))}
+main{max-width:480px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">AURA<b>.</b></div>
+    <div class="location">✦ ASUNCIÓN, PARAGUAY</div>
+  </div>
+  <button class="avatar" onclick="notify('Tu perfil estará disponible al activar las cuentas.')">♙</button>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="switchView('personas',this)">💜 Personas</button>
+    <button class="tab" onclick="switchView('lugares',this)">🌙 Lugares</button>
+    <button class="tab" onclick="switchView('eventos',this)">✦ Eventos</button>
+  </div>
+
+  <section id="personas" class="view active">
+    <div class="heading">
+      <div><h1>Descubrí tu AURA</h1>
+      <div class="subtitle">Quién sabe a quién podés conocer.</div></div>
+      <span class="online">● EXPLORAR</span>
+    </div>
+
+    <div class="deck" id="deck">
+      <article class="profile-card">
+        <div class="photo-placeholder">🌌</div>
+        <div class="card-count"><i></i><i></i><i></i><i></i></div>
+        <div class="card-content">
+          <span class="tag">✦ UNA NUEVA CONEXIÓN</span>
+          <div class="person-title">Tu próxima historia <span>♡</span></div>
+          <p class="bio">Las mejores conexiones empiezan con un hola. Descubrí personas y compartí nuevas experiencias.</p>
+          <div class="interests"><span class="interest">🎵 Música</span><span class="interest">🌃 Vida nocturna</span><span class="interest">✨ Conexiones</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button class="action no" aria-label="Pasar" onclick="nextCard('pass')">✕</button>
+      <button class="action star" aria-label="Destacar" onclick="notify('La función destacar llegará pronto.')">✧</button>
+      <button class="action yes" aria-label="Me gusta" onclick="nextCard('like')">♥</button>
+    </div>
+
+    <div class="section-title"><h2>La noche está viva</h2><span>DESCUBRÍ →</span></div>
+    <div class="stories">
+      <button class="story" onclick="showTab('lugares')"><div class="story-ring"><div class="story-inner">🍸</div></div><small>Bares</small></button>
+      <button class="story" onclick="showTab('eventos')"><div class="story-ring"><div class="story-inner">🎧</div></div><small>Fiestas</small></button>
+      <button class="story" onclick="showTab('lugares')"><div class="story-ring"><div class="story-inner">🪩</div></div><small>Discos</small></button>
+      <button class="story" onclick="showTab('eventos')"><div class="story-ring"><div class="story-inner">✨</div></div><small>Lo nuevo</small></button>
+    </div>
+
+    <div class="section-title"><h2>Lugares para descubrir</h2><span onclick="showTab('lugares')">VER TODOS →</span></div>
+    <div class="places">
+      <article class="place"><div class="place-art">🍸</div><div class="place-body"><h3>Toc Toc Bar</h3><p>📍 Asunción</p><button onclick="notify('Pronto encontrarás aquí el menú y los eventos del local.')">Explorar local ↗</button></div></article>
+      <article class="place"><div class="place-art" style="background:radial-gradient(ellipse at 50% 100%,#b55c62,transparent 75%),#24152f">🍻</div><div class="place-body"><h3>La Chopería del Puerto</h3><p>📍 Asunción</p><button onclick="notify('Pronto encontrarás aquí el menú y los eventos del local.')">Explorar local ↗</button></div></article>
+    </div>
+  </section>
+
+  <section id="lugares" class="view">
+    <div class="heading"><div><h1>Explorá lugares 🌙</h1><div class="subtitle">Encontrá tu próximo destino.</div></div></div>
+    <div class="places">
+      <article class="place"><div class="place-art">🍸</div><div class="place-body"><h3>Toc Toc Bar</h3><p>Bar · Asunción</p><button onclick="notify('Ficha completa próximamente.')">Ver local ↗</button></div></article>
+      <article class="place"><div class="place-art" style="background:radial-gradient(ellipse at 50% 100%,#b55c62,transparent 75%),#24152f">🍻</div><div class="place-body"><h3>La Chopería del Puerto</h3><p>Pub · Asunción</p><button onclick="notify('Ficha completa próximamente.')">Ver local ↗</button></div></article>
+      <article class="place"><div class="place-art" style="background:radial-gradient(ellipse at 50% 100%,#543cc0,transparent 75%),#24152f">🎧</div><div class="place-body"><h3>Nuevos lugares</h3><p>Más destinos por descubrir.</p><button onclick="notify('Pronto agregaremos más locales.')">Próximamente</button></div></article>
+    </div>
+    <div class="notice">¿Tenés un bar o una discoteca? AURA permitirá que los propietarios creen su cuenta y publiquen eventos, menús y promociones.</div>
+  </section>
+
+  <section id="eventos" class="view">
+    <div class="heading"><div><h1>Eventos ✦</h1><div class="subtitle">La próxima noche que vas a recordar.</div></div></div>
+    <article class="event"><div class="event-art">🎧</div><div><p class="event-label">VIDA NOCTURNA</p><h3>Fiestas y música</h3><p>Descubrí eventos de tus locales favoritos.</p></div></article>
+    <article class="event"><div class="event-art">🍸</div><div><p class="event-label">PROMOCIONES</p><h3>Menús y ofertas</h3><p>Encontrá promociones publicadas por los locales.</p></div></article>
+    <article class="event"><div class="event-art">💜</div><div><p class="event-label">AURA SOCIAL</p><h3>Conocé gente</h3><p>Compartí tus lugares y experiencias favoritas.</p></div></article>
+    <div class="notice">Estos son ejemplos visuales. Los eventos reales aparecerán cuando habilitemos las cuentas de los locales.</div>
+  </section>
+
+  <section id="me-gusta" class="view">
+    <div class="heading"><div><h1>Me gusta 💜</h1><div class="subtitle">Tus conexiones, en un solo lugar.</div></div></div>
+    <div class="notice" id="likes">Todavía no tenés perfiles guardados. Explorá AURA y descubrí nuevas conexiones.</div>
+  </section>
+
+  <section id="perfil" class="view">
+    <div class="heading"><div><h1>Tu perfil</h1><div class="subtitle">Tu espacio dentro de AURA.</div></div></div>
+    <div class="notice">El registro, el inicio de sesión y la edición de perfiles se habilitarán al conectar Supabase. Por ahora esta es una vista de demostración.</div>
+    <button class="tab active" style="width:100%;margin-top:16px;padding:15px" onclick="notify('Pronto podrás crear tu cuenta en AURA.')">Crear mi cuenta ↗</button>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="active" data-view="personas" onclick="navTo('personas',this)"><strong>⌂</strong>Inicio</button>
+  <button data-view="lugares" onclick="navTo('lugares',this)"><strong>⌕</strong>Explorar</button>
+  <button data-view="me-gusta" onclick="navTo('me-gusta',this)"><strong>♡</strong>Me gusta</button>
+  <button data-view="perfil" onclick="navTo('perfil',this)"><strong>♙</strong>Perfil</button>
+</nav>
+
+<script>
+let liked = 0;
+function notify(message){
+  const old=document.querySelector('.toast');
+  if(old)old.remove();
+  const el=document.createElement('div');
+  el.className='toast';el.textContent=message;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2600);
+}
+function switchView(id,button){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.tab').forEach(v=>v.classList.remove('active'));
+  if(button)button.classList.add('active');
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+}
+function showTab(id){switchView(id,null);window.scrollTo({top:0,behavior:'smooth'});}
+function navTo(id,button){switchView(id,button);window.scrollTo({top:0,behavior:'smooth'});}
+function nextCard(action){
+  if(action==='like'){
+    liked++;
+    document.getElementById('likes').textContent=
+      'Te gustó una tarjeta de demostración. Cuando habilitemos los perfiles reales, podrás ver tus likes y los matches mutuos aquí.';
+    notify('💜 ¡Like registrado en esta demostración!');
+  }else{
+    notify('Seguimos descubriendo AURA ✨');
+  }
+  const deck=document.getElementById('deck');
+  deck.style.transition='transform .2s,opacity .2s';
+  deck.style.transform=action==='like'?'translateX(65px) rotate(5deg)':'translateX(-65px) rotate(-5deg)';
+  deck.style.opacity='0';
+  setTimeout(()=>{
+    deck.style.transition='none';deck.style.transform='translateX(0)';deck.style.opacity='1';
+  },250);
+}
+</script>
+</body>
+</html>
